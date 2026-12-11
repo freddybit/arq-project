@@ -1,0 +1,56 @@
+<section class="ble-bar" aria-label="Conexión Bluetooth Low Energy">
+  <div class="ble-bar__main">
+    <div class="ble-bar__identity">
+      <div class="ble-bar__title-row">
+        <h2 class="ble-bar__title">Enlace BLE Directo</h2>
+        <app-status-badge
+          [label]="badgeLabel()"
+          [variant]="badgeVariant()"
+          [pulsing]="bleService.isConnecting() || bleService.isConnected()"
+        />
+      </div>
+
+      <p class="ble-bar__meta">
+        Dispositivo objetivo: <code>{{ targetDeviceName }}</code> · Servicio:
+        <code>{{ serviceUuid }}</code> · Característica:
+        <code>{{ characteristicUuid }}</code>
+      </p>
+    </div>
+
+    <div class="ble-bar__actions">
+      @if (!bleService.isConnected()) {
+        <app-action-button
+          label="Conectar Silla BLE"
+          variant="primary"
+          [disabled]="!bleService.isSupported()"
+          [busy]="bleService.isConnecting()"
+          (pressed)="onConnect()"
+        />
+      } @else {
+        <app-action-button
+          label="Desconectar BLE"
+          variant="danger"
+          (pressed)="onDisconnect()"
+        />
+      }
+    </div>
+  </div>
+
+  @if (!bleService.isSupported()) {
+    <app-alert-banner
+      variant="danger"
+      title="Navegador incompatible con Web Bluetooth"
+      message="Abre esta aplicación en Google Chrome, Microsoft Edge u Opera sobre HTTPS o localhost con Bluetooth habilitado."
+    />
+  }
+
+  @if (bleService.lastError(); as err) {
+    <app-alert-banner
+      variant="danger"
+      [title]="'Estado BLE (' + err.code + ')'"
+      [message]="err.message"
+      [dismissible]="true"
+      (dismissed)="onDismissError()"
+    />
+  }
+</section>

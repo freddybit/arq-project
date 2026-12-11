@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.config-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.config-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.config-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.config-card__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.config-card__subtitle code {
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.config-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+.config-card__footer {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+}
+
+.state-tag {
+  color: var(--text-muted);
+}
+
+.state-tag--dirty {
+  color: var(--status-warning);
+  font-weight: 600;
+}
+
+.state-tag--saved {
+  color: var(--status-success);
+  font-weight: 600;
+}

@@ -1,0 +1,35 @@
+<header class="header">
+  <div class="header__brand">
+    <p class="header__eyebrow">TELEMETRÍA EN VIVO · GET /api/events/stream</p>
+    <h1 class="header__title">Monitor de Seguridad — Silla de Ruedas Eléctrica</h1>
+  </div>
+
+  <div class="header__controls">
+    <div class="header__status">
+      <app-status-pill
+        [label]="statusPillLabel()"
+        [variant]="statusPillVariant()"
+        [pulse]="shouldPulse()"
+      />
+      <span class="header__sync">Último evento: {{ lastSyncText() }}</span>
+    </div>
+
+    <div class="header__actions">
+      <app-action-button
+        label="Sincronizar estado"
+        variant="secondary"
+        [disabled]="isLoadingState()"
+        (clicked)="syncRequested.emit()"
+      />
+      <app-action-button
+        label="Reconectar SSE"
+        variant="primary"
+        (clicked)="reconnectRequested.emit()"
+      />
+    </div>
+  </div>
+</header>
+
+@if (lastError()) {
+  <p class="header__error" role="status" aria-live="polite">{{ lastError() }}</p>
+}

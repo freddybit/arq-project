@@ -1,0 +1,15 @@
+<button
+  [type]="type()"
+  class="btn"
+  [class.btn--primary]="variant() === 'primary'"
+  [class.btn--secondary]="variant() === 'secondary'"
+  [class.btn--danger]="variant() === 'danger'"
+  [class.btn--ghost]="variant() === 'ghost'"
+  [disabled]="disabled() || busy()"
+  (click)="handleClick()"
+>
+  @if (busy()) {
+    <span class="spinner" aria-hidden="true"></span>
+  }
+  <span>{{ label() }}</span>
+</button>

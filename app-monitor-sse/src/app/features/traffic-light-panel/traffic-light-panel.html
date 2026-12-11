@@ -1,0 +1,66 @@
+<section class="panel" aria-label="Semáforo de estado del sistema">
+  <header class="panel__header">
+    <h2 class="panel__title">Semáforo de Estado</h2>
+    <span
+      class="panel__badge"
+      [class.panel__badge--ok]="status() === 'OK'"
+      [class.panel__badge--warning]="status() === 'WARNING'"
+      [class.panel__badge--alert]="status() === 'ALERT'"
+    >
+      {{ status() }}
+    </span>
+  </header>
+
+  <div class="panel__body">
+    <div class="housing" role="img" [attr.aria-label]="'Semáforo en estado ' + status()">
+      <div
+        class="lamp lamp--red"
+        [class.lamp--active]="status() === 'ALERT'"
+        title="ALERT (Crítico)"
+      >
+        <span class="lamp__code">ALERT</span>
+      </div>
+      <div
+        class="lamp lamp--amber"
+        [class.lamp--active]="status() === 'WARNING'"
+        title="WARNING (Preventivo)"
+      >
+        <span class="lamp__code">WARN</span>
+      </div>
+      <div
+        class="lamp lamp--green"
+        [class.lamp--active]="status() === 'OK'"
+        title="OK (Normal)"
+      >
+        <span class="lamp__code">OK</span>
+      </div>
+    </div>
+
+    <div class="panel__info">
+      <p
+        class="panel__state-label"
+        [class.panel__state-label--ok]="status() === 'OK'"
+        [class.panel__state-label--warning]="status() === 'WARNING'"
+        [class.panel__state-label--alert]="status() === 'ALERT'"
+      >
+        {{ statusTitle() }}
+      </p>
+      <p class="panel__description">{{ statusDescription() }}</p>
+
+      <dl class="thresholds">
+        <div class="thresholds__item">
+          <dt>Umbral Aviso</dt>
+          <dd>{{ config().warningThresholdDeg.toFixed(1) }}°</dd>
+        </div>
+        <div class="thresholds__item">
+          <dt>Umbral Crítico</dt>
+          <dd>{{ config().alertThresholdDeg.toFixed(1) }}°</dd>
+        </div>
+        <div class="thresholds__item">
+          <dt>Pico Gyro</dt>
+          <dd>{{ config().gyroSpikeThreshold.toFixed(1) }} °/s</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+}
+
+.pill__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.pill__dot--pulse {
+  animation: pill-pulse 1.4s ease-in-out infinite;
+}
+
+.pill--ok {
+  color: var(--status-success);
+  background: var(--status-success-bg);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.pill--warning {
+  color: var(--status-warning);
+  background: var(--status-warning-bg);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.pill--alert {
+  color: var(--status-danger);
+  background: var(--status-danger-bg);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.pill--info {
+  color: var(--status-info);
+  background: var(--status-info-bg);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.pill--neutral {
+  color: var(--text-secondary);
+}
+
+@keyframes pill-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}

@@ -1,0 +1,35 @@
+<article
+  class="row"
+  [class.row--alert]="isAlert()"
+  [class.row--warning]="!isAlert()"
+>
+  <div class="row__head">
+    <span
+      class="row__badge"
+      [class.row__badge--alert]="isAlert()"
+      [class.row__badge--warning]="!isAlert()"
+    >
+      {{ badgeLabel() }}
+    </span>
+    <span class="row__id">#{{ incident().id }}</span>
+    <span class="row__time">{{ formattedTime() }}</span>
+  </div>
+
+  <p class="row__message">{{ incident().message }}</p>
+
+  <div class="row__details">
+    <div class="row__reasons">
+      @for (reason of reasonLabels(); track reason) {
+        <span class="row__chip">{{ reason }}</span>
+      }
+    </div>
+    <div class="row__telemetry">
+      <span>Dist: {{ incident().telemetry.distanceCm.toFixed(1) }} cm</span>
+      <span>Incl: {{ incident().telemetry.estimatedTiltDeg.toFixed(1) }}°</span>
+      <span>Pico: {{ peakGyro().toFixed(1) }} °/s</span>
+      @if (incident().telemetry.emergencyBrake) {
+        <span class="row__brake-flag">FRENO ACTIVO</span>
+      }
+    </div>
+  </div>
+</article>
