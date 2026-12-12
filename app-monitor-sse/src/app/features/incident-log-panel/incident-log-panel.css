@@ -1,0 +1,86 @@
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.log-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.log-panel__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.log-panel__subtitle {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.log-panel__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-btn--active {
+  background: var(--accent-primary-strong);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.filter-btn--alert.filter-btn--active {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: var(--status-danger);
+  color: #fecaca;
+}
+
+.filter-btn--warning.filter-btn--active {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--status-warning);
+  color: #fde68a;
+}
+
+.log-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.log-panel__empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}

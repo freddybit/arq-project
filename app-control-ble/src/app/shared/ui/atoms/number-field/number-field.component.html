@@ -1,0 +1,25 @@
+<div class="field">
+  <div class="field__header">
+    <label class="field__label" [for]="fieldId()">{{ label() }}</label>
+    @if (unit()) {
+      <span class="field__unit">{{ unit() }}</span>
+    }
+  </div>
+
+  <input
+    class="field__input"
+    [class.field__input--error]="hasError()"
+    [id]="fieldId()"
+    type="number"
+    [value]="displayValue()"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [disabled]="disabled()"
+    (input)="onInput($event)"
+  />
+
+  @if (hint()) {
+    <p class="field__hint">{{ hint() }}</p>
+  }
+</div>

@@ -1,0 +1,45 @@
+<main class="dashboard">
+  <app-connection-header
+    [connectionState]="monitorService.connectionState()"
+    [reconnectAttempt]="monitorService.reconnectAttempt()"
+    [lastReceivedAt]="monitorService.lastReceivedAt()"
+    [lastError]="monitorService.lastError()"
+    [isLoadingState]="monitorService.isLoadingState()"
+    (reconnectRequested)="monitorService.reconnectNow()"
+    (syncRequested)="monitorService.fetchInitialState()"
+  />
+
+  <app-severity-banner
+    [severity]="monitorService.bannerSeverity()"
+    [alert]="monitorService.activeAlert()"
+    [emergencyBrake]="monitorService.isEmergencyBrakeActive()"
+    [telemetry]="monitorService.latestTelemetry()"
+  />
+
+  <section class="dashboard__main" aria-label="Estado y telemetría en vivo">
+    <div class="dashboard__traffic">
+      <app-traffic-light-panel
+        [status]="monitorService.effectiveStatus()"
+        [config]="monitorService.config()"
+        [emergencyBrake]="monitorService.isEmergencyBrakeActive()"
+      />
+    </div>
+
+    <div class="dashboard__metrics">
+      <app-telemetry-metrics-grid
+        [telemetry]="monitorService.latestTelemetry()"
+        [config]="monitorService.config()"
+        [absTiltDeg]="monitorService.absTiltDeg()"
+        [peakGyroDps]="monitorService.peakGyroDps()"
+        [emergencyBrake]="monitorService.isEmergencyBrakeActive()"
+      />
+    </div>
+  </section>
+
+  <app-incident-log-panel
+    [alerts]="monitorService.alerts()"
+    [warningCount]="monitorService.warningCount()"
+    [criticalAlertCount]="monitorService.criticalAlertCount()"
+    [maxAlerts]="monitorService.maxAlerts()"
+  />
+</main>

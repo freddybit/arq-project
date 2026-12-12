@@ -1,0 +1,27 @@
+<article
+  class="card"
+  [class.card--ok]="severity() === 'ok'"
+  [class.card--warning]="severity() === 'warning'"
+  [class.card--alert]="severity() === 'alert'"
+>
+  <header class="card__header">
+    <span class="card__title">{{ title() }}</span>
+  </header>
+
+  <div class="card__value-row">
+    <span class="card__value">{{ value() }}</span>
+    @if (unit()) {
+      <span class="card__unit">{{ unit() }}</span>
+    }
+  </div>
+
+  @if (clampedProgress() !== null) {
+    <div class="card__bar" aria-hidden="true">
+      <div class="card__bar-fill" [style.width.%]="clampedProgress()"></div>
+    </div>
+  }
+
+  @if (subtitle()) {
+    <p class="card__subtitle">{{ subtitle() }}</p>
+  }
+</article>

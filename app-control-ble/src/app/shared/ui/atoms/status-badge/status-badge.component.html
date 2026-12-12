@@ -1,0 +1,11 @@
+<span
+  class="badge"
+  [class.badge--neutral]="variant() === 'neutral'"
+  [class.badge--success]="variant() === 'success'"
+  [class.badge--warning]="variant() === 'warning'"
+  [class.badge--danger]="variant() === 'danger'"
+  [class.badge--info]="variant() === 'info'"
+>
+  <span class="dot" [class.dot--pulse]="pulsing()"></span>
+  <span class="text">{{ label() }}</span>
+</span>

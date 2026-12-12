@@ -1,0 +1,126 @@
+<section class="drive-card" aria-label="Control direccional hombre muerto">
+  <header class="drive-card__header">
+    <div>
+      <h2 class="drive-card__title">Control de Tracción (Hombre Muerto)</h2>
+      <p class="drive-card__subtitle">
+        Mantén presionado para avanzar o girar. Al soltar o perder foco se envía
+        <code>'S'</code> inmediatamente.
+      </p>
+    </div>
+
+    <span
+      class="deadman-pill"
+      [class.deadman-pill--active]="isMoving()"
+    >
+      {{ isMoving() ? 'Tracción activa' : 'Modo seguro (STOP)' }}
+    </span>
+  </header>
+
+  <app-command-indicator
+    [command]="bleService.activeCommand()"
+    [connected]="bleService.isConnected()"
+    [lastSentAt]="bleService.lastCommandAt()"
+  />
+
+  @if (safetyNotice(); as notice) {
+    <app-alert-banner
+      variant="warning"
+      title="Protección Hombre Muerto"
+      [message]="notice"
+      [dismissible]="true"
+      (dismissed)="dismissSafetyNotice()"
+    />
+  }
+
+  <div class="dpad" role="group" aria-label="Controles direccionales">
+    <button
+      type="button"
+      class="pad-btn pad-btn--up"
+      [class.pad-btn--pressed]="pressedCommand() === commands.FORWARD"
+      [disabled]="!bleService.canSendCommands()"
+      aria-label="Avanzar (F)"
+      (pointerdown)="onDirectionPointerDown(commands.FORWARD, $event)"
+      (pointerup)="onDirectionPointerRelease($event)"
+      (pointercancel)="onDirectionPointerRelease($event)"
+      (pointerleave)="onDirectionPointerLeave($event)"
+      (lostpointercapture)="onLostPointerCapture()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      <span class="pad-btn__arrow" aria-hidden="true">▲</span>
+      <span class="pad-btn__name">Avanzar</span>
+      <span class="pad-btn__key">W / ↑ · 'F'</span>
+    </button>
+
+    <button
+      type="button"
+      class="pad-btn pad-btn--left"
+      [class.pad-btn--pressed]="pressedCommand() === commands.LEFT"
+      [disabled]="!bleService.canSendCommands()"
+      aria-label="Girar a la izquierda (L)"
+      (pointerdown)="onDirectionPointerDown(commands.LEFT, $event)"
+      (pointerup)="onDirectionPointerRelease($event)"
+      (pointercancel)="onDirectionPointerRelease($event)"
+      (pointerleave)="onDirectionPointerLeave($event)"
+      (lostpointercapture)="onLostPointerCapture()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      <span class="pad-btn__arrow" aria-hidden="true">◀</span>
+      <span class="pad-btn__name">Izquierda</span>
+      <span class="pad-btn__key">A / ← · 'L'</span>
+    </button>
+
+    <button
+      type="button"
+      class="pad-btn pad-btn--stop"
+      [disabled]="!bleService.canSendCommands()"
+      aria-label="Detener inmediatamente (S)"
+      (pointerdown)="onManualStopPointerDown($event)"
+      (click)="onManualStopClick()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      <span class="pad-btn__stop-label">STOP</span>
+      <span class="pad-btn__key">Espacio / Esc · 'S'</span>
+    </button>
+
+    <button
+      type="button"
+      class="pad-btn pad-btn--right"
+      [class.pad-btn--pressed]="pressedCommand() === commands.RIGHT"
+      [disabled]="!bleService.canSendCommands()"
+      aria-label="Girar a la derecha (R)"
+      (pointerdown)="onDirectionPointerDown(commands.RIGHT, $event)"
+      (pointerup)="onDirectionPointerRelease($event)"
+      (pointercancel)="onDirectionPointerRelease($event)"
+      (pointerleave)="onDirectionPointerLeave($event)"
+      (lostpointercapture)="onLostPointerCapture()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      <span class="pad-btn__arrow" aria-hidden="true">▶</span>
+      <span class="pad-btn__name">Derecha</span>
+      <span class="pad-btn__key">D / → · 'R'</span>
+    </button>
+
+    <button
+      type="button"
+      class="pad-btn pad-btn--down"
+      [class.pad-btn--pressed]="pressedCommand() === commands.BACKWARD"
+      [disabled]="!bleService.canSendCommands()"
+      aria-label="Retroceder (B)"
+      (pointerdown)="onDirectionPointerDown(commands.BACKWARD, $event)"
+      (pointerup)="onDirectionPointerRelease($event)"
+      (pointercancel)="onDirectionPointerRelease($event)"
+      (pointerleave)="onDirectionPointerLeave($event)"
+      (lostpointercapture)="onLostPointerCapture()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      <span class="pad-btn__arrow" aria-hidden="true">▼</span>
+      <span class="pad-btn__name">Retroceder</span>
+      <span class="pad-btn__key">S / ↓ · 'B'</span>
+    </button>
+  </div>
+
+  <footer class="drive-card__legend">
+    <span>Táctil / Mouse: mantener presionado</span>
+    <span>Teclado: W A S D o Flechas · Espacio = STOP</span>
+  </footer>
+</section>

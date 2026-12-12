@@ -1,0 +1,26 @@
+<div
+  class="banner"
+  role="alert"
+  [class.banner--info]="variant() === 'info'"
+  [class.banner--success]="variant() === 'success'"
+  [class.banner--warning]="variant() === 'warning'"
+  [class.banner--danger]="variant() === 'danger'"
+>
+  <div class="banner__body">
+    @if (title()) {
+      <strong class="banner__title">{{ title() }}</strong>
+    }
+    <p class="banner__message">{{ message() }}</p>
+  </div>
+
+  @if (dismissible()) {
+    <button
+      type="button"
+      class="banner__close"
+      aria-label="Cerrar mensaje"
+      (click)="dismissed.emit()"
+    >
+      ✕
+    </button>
+  }
+</div>

@@ -1,0 +1,85 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--border-strong);
+  height: 100%;
+}
+
+.card--ok {
+  border-top-color: var(--status-success);
+}
+
+.card--warning {
+  border-top-color: var(--status-warning);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-surface) 55%);
+}
+
+.card--alert {
+  border-top-color: var(--status-danger);
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, var(--bg-surface) 60%);
+}
+
+.card__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.card__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.card__value {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.card__unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card__bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.card__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.card--ok .card__bar-fill {
+  background: var(--status-success);
+}
+
+.card--warning .card__bar-fill {
+  background: var(--status-warning);
+}
+
+.card--alert .card__bar-fill {
+  background: var(--status-danger);
+}
+
+.card__subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

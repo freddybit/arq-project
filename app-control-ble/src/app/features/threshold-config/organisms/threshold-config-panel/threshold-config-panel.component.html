@@ -1,0 +1,112 @@
+<section class="config-card" aria-label="Configuración de umbrales REST">
+  <header class="config-card__header">
+    <div>
+      <h2 class="config-card__title">Umbrales de Inclinación (Backend REST)</h2>
+      <p class="config-card__subtitle">
+        Ajuste en vivo vía <code>GET / PATCH /api/config</code> para evaluación SSE del GY-50.
+      </p>
+    </div>
+
+    <app-status-badge
+      [label]="configApi.isSynced() ? 'Sincronizado' : 'Sin sincronizar'"
+      [variant]="configApi.isSynced() ? 'success' : 'neutral'"
+    />
+  </header>
+
+  @if (configApi.error(); as apiError) {
+    <app-alert-banner
+      variant="danger"
+      title="Error de API /api/config"
+      [message]="apiError"
+      [dismissible]="true"
+      (dismissed)="onDismissError()"
+    />
+  }
+
+  @if (validationMessages().length > 0) {
+    <app-alert-banner
+      variant="warning"
+      title="Validación de umbrales"
+      [message]="validationMessages().join(' ')"
+    />
+  }
+
+  <form class="config-form" (submit)="onSave($event)" novalidate>
+    <app-number-field
+      fieldId="warningThresholdDeg"
+      label="Umbral Preventivo (warningThresholdDeg)"
+      unit="°"
+      hint="Rango 1–90°. Dispara evento SSE 'warning'."
+      [value]="warningDeg()"
+      [min]="limits.MIN_ANGLE_DEG"
+      [max]="limits.MAX_ANGLE_DEG"
+      [step]="0.5"
+      [disabled]="configApi.isLoading() || configApi.isSaving()"
+      [hasError]="warningInvalid() || orderInvalid()"
+      (valueChange)="onWarningChange($event)"
+    />
+
+    <app-number-field
+      fieldId="alertThresholdDeg"
+      label="Umbral Crítico (alertThresholdDeg)"
+      unit="°"
+      hint="Rango 1–90°, mayor al preventivo. Dispara evento SSE 'alert'."
+      [value]="alertDeg()"
+      [min]="limits.MIN_ANGLE_DEG"
+      [max]="limits.MAX_ANGLE_DEG"
+      [step]="0.5"
+      [disabled]="configApi.isLoading() || configApi.isSaving()"
+      [hasError]="alertInvalid() || orderInvalid()"
+      (valueChange)="onAlertChange($event)"
+    />
+
+    <app-number-field
+      fieldId="gyroSpikeThreshold"
+      label="Pico Angular (gyroSpikeThreshold)"
+      unit="°/s"
+      hint="Rango 1–2000 °/s. Detecta inclinación brusca o volcamiento."
+      [value]="gyroSpike()"
+      [min]="limits.MIN_GYRO_SPIKE"
+      [max]="limits.MAX_GYRO_SPIKE"
+      [step]="5"
+      [disabled]="configApi.isLoading() || configApi.isSaving()"
+      [hasError]="gyroInvalid()"
+      (valueChange)="onGyroSpikeChange($event)"
+    />
+
+    <div class="config-form__actions">
+      <app-action-button
+        label="Guardar Umbrales"
+        type="submit"
+        variant="primary"
+        [disabled]="!isValid() || configApi.isLoading()"
+        [busy]="configApi.isSaving()"
+      />
+
+      <app-action-button
+        label="Recargar"
+        variant="secondary"
+        [disabled]="configApi.isSaving()"
+        [busy]="configApi.isLoading()"
+        (pressed)="onReload()"
+      />
+
+      <app-action-button
+        label="Restaurar Defaults"
+        variant="ghost"
+        [disabled]="configApi.isLoading() || configApi.isSaving()"
+        (pressed)="onRestoreDefaults()"
+      />
+    </div>
+  </form>
+
+  <footer class="config-card__footer">
+    @if (isDirty()) {
+      <span class="state-tag state-tag--dirty">Cambios sin guardar</span>
+    } @else if (formattedSavedTime(); as savedAt) {
+      <span class="state-tag state-tag--saved">Guardado en backend a las {{ savedAt }}</span>
+    } @else {
+      <span class="state-tag">Valores activos listos para edición</span>
+    }
+  </footer>
+</section>

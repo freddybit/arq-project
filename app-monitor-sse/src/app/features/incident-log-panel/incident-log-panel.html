@@ -1,0 +1,49 @@
+<section class="log-panel" aria-label="Historial de incidentes en vivo">
+  <header class="log-panel__header">
+    <div>
+      <h2 class="log-panel__title">Registro de Incidentes en Vivo</h2>
+      <p class="log-panel__subtitle">
+        Buffer circular en RAM: {{ alerts().length }} / {{ maxAlerts() }} eventos
+      </p>
+    </div>
+
+    <div class="log-panel__filters" role="group" aria-label="Filtrar incidentes">
+      <button
+        type="button"
+        class="filter-btn"
+        [class.filter-btn--active]="activeFilter() === 'ALL'"
+        (click)="setFilter('ALL')"
+      >
+        Todos ({{ alerts().length }})
+      </button>
+      <button
+        type="button"
+        class="filter-btn filter-btn--alert"
+        [class.filter-btn--active]="activeFilter() === 'ALERT'"
+        (click)="setFilter('ALERT')"
+      >
+        Alertas ({{ criticalAlertCount() }})
+      </button>
+      <button
+        type="button"
+        class="filter-btn filter-btn--warning"
+        [class.filter-btn--active]="activeFilter() === 'WARNING'"
+        (click)="setFilter('WARNING')"
+      >
+        Avisos ({{ warningCount() }})
+      </button>
+    </div>
+  </header>
+
+  @if (filteredAlerts().length === 0) {
+    <div class="log-panel__empty">
+      No hay eventos registrados para el filtro seleccionado.
+    </div>
+  } @else {
+    <div class="log-panel__list">
+      @for (item of filteredAlerts(); track item.id) {
+        <app-incident-row [incident]="item" />
+      }
+    </div>
+  }
+</section>

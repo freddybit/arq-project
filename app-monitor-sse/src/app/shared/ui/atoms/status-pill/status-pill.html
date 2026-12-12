@@ -1,0 +1,11 @@
+<span
+  class="pill"
+  [class.pill--ok]="variant() === 'ok'"
+  [class.pill--warning]="variant() === 'warning'"
+  [class.pill--alert]="variant() === 'alert'"
+  [class.pill--info]="variant() === 'info'"
+  [class.pill--neutral]="variant() === 'neutral'"
+>
+  <span class="pill__dot" [class.pill__dot--pulse]="pulse()"></span>
+  <span class="pill__label">{{ label() }}</span>
+</span>

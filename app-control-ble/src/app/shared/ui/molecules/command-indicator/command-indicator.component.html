@@ -1,0 +1,14 @@
+<div
+  class="indicator"
+  [class.indicator--moving]="connected() && !isStop()"
+  [class.indicator--stopped]="isStop()"
+>
+  <div class="indicator__code" aria-label="Código UTF-8 activo">
+    '{{ command() }}'
+  </div>
+
+  <div class="indicator__meta">
+    <span class="indicator__label">{{ label() }}</span>
+    <span class="indicator__time">Último envío BLE: {{ formattedTime() }}</span>
+  </div>
+</div>

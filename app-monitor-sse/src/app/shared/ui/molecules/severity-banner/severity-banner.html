@@ -1,0 +1,84 @@
+@if (severity() === 'ALERT') {
+  <section class="banner banner--alert" role="alert" aria-live="assertive">
+    <div class="banner__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+    </div>
+
+    <div class="banner__body">
+      <div class="banner__top">
+        <span class="banner__kicker">ALERTA CRÍTICA · ACCIÓN INMEDIATA</span>
+        @if (emergencyBrake()) {
+          <span class="banner__emergency-tag">FRENO AUTÓNOMO ACTIVADO</span>
+        }
+        @if (alert()) {
+          <span class="banner__time">Evento #{{ alert()!.id }} · {{ formattedTime() }}</span>
+        }
+      </div>
+
+      <p class="banner__message">{{ summaryMessage() }}</p>
+
+      <div class="banner__meta">
+        @for (reason of reasonLabels(); track reason) {
+          <span class="banner__chip banner__chip--alert">{{ reason }}</span>
+        }
+        @if (telemetry(); as t) {
+          <span class="banner__metric">Distancia: {{ t.distanceCm.toFixed(1) }} cm</span>
+          <span class="banner__metric">Inclinación: {{ t.estimatedTiltDeg.toFixed(1) }}°</span>
+          <span class="banner__metric">Pico GY-50: {{ peakGyroText() }}</span>
+        }
+      </div>
+    </div>
+  </section>
+} @else if (severity() === 'WARNING') {
+  <section class="banner banner--warning" role="status" aria-live="polite">
+    <div class="banner__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
+    </div>
+
+    <div class="banner__body">
+      <div class="banner__top">
+        <span class="banner__kicker">AVISO PREVENTIVO · PRECAUCIÓN</span>
+        @if (alert()) {
+          <span class="banner__time">Aviso #{{ alert()!.id }} · {{ formattedTime() }}</span>
+        }
+      </div>
+
+      <p class="banner__message">{{ summaryMessage() }}</p>
+
+      <div class="banner__meta">
+        @for (reason of reasonLabels(); track reason) {
+          <span class="banner__chip banner__chip--warning">{{ reason }}</span>
+        }
+        @if (telemetry(); as t) {
+          <span class="banner__metric">Inclinación: {{ t.estimatedTiltDeg.toFixed(1) }}°</span>
+          <span class="banner__metric">Distancia: {{ t.distanceCm.toFixed(1) }} cm</span>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="banner banner--ok" role="status" aria-live="polite">
+    <div class="banner__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    </div>
+
+    <div class="banner__body">
+      <div class="banner__top">
+        <span class="banner__kicker">SISTEMA EN OPERACIÓN NORMAL</span>
+        <span class="banner__time">Sin avisos ni alertas activas</span>
+      </div>
+      <p class="banner__message">{{ summaryMessage() }}</p>
+    </div>
+  </section>
+}
