@@ -3,7 +3,7 @@ import { AlertReason } from '../models/monitor.model';
 const REASON_LABELS: Record<AlertReason, string> = {
   EMERGENCY_BRAKE: 'Freno de emergencia',
   CRITICAL_TILT: 'Inclinación crítica',
-  GYRO_SPIKE: 'Pico angular GY-50',
+  GYRO_SPIKE: 'Pico angular MPU6050',
   WARNING_TILT: 'Inclinación preventiva',
 };
 

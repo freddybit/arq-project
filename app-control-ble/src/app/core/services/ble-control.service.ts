@@ -75,7 +75,7 @@ export class BleControlService implements OnDestroy {
 
     try {
       const selectedDevice = await navigator.bluetooth.requestDevice({
-        filters: [{ name: BLE_DEVICE_NAME }],
+        filters: [{ name: BLE_DEVICE_NAME }, { services: [BLE_SERVICE_UUID] }],
         optionalServices: [BLE_SERVICE_UUID],
       });
 

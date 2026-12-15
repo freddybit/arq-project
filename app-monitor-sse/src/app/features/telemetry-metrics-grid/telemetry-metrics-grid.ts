@@ -30,10 +30,10 @@ export class TelemetryMetricsGridComponent {
     if (!t) {
       return 'neutral';
     }
-    if (this.emergencyBrake() || t.distanceCm < 25) {
+    if (this.emergencyBrake() || t.distanceCm <= 25) {
       return 'alert';
     }
-    if (t.distanceCm < 50) {
+    if (t.distanceCm <= 45) {
       return 'warning';
     }
     return 'ok';
@@ -74,13 +74,26 @@ export class TelemetryMetricsGridComponent {
     return Math.min(100, (this.absTiltDeg() / maxScale) * 100);
   });
 
+  readonly tiltMaxScale = computed(() =>
+    Math.max(45, Math.ceil(this.config().alertThresholdDeg * 1.5)),
+  );
+
   readonly tiltNeedleOffset = computed(() => {
-    const t = this.telemetry();
-    if (!t) {
-      return 50;
+    if (!this.telemetry()) {
+      return 0;
     }
-    const clamped = Math.max(-45, Math.min(45, t.estimatedTiltDeg));
-    return 50 + (clamped / 45) * 45;
+    const maxScale = this.tiltMaxScale();
+    return Math.min(100, Math.max(0, (this.absTiltDeg() / maxScale) * 100));
+  });
+
+  readonly warningMarkerOffset = computed(() => {
+    const maxScale = this.tiltMaxScale();
+    return Math.min(100, Math.max(0, (this.config().warningThresholdDeg / maxScale) * 100));
+  });
+
+  readonly alertMarkerOffset = computed(() => {
+    const maxScale = this.tiltMaxScale();
+    return Math.min(100, Math.max(0, (this.config().alertThresholdDeg / maxScale) * 100));
   });
 
   readonly brakeDisplay = computed(() => {
@@ -102,7 +115,7 @@ export class TelemetryMetricsGridComponent {
       return 'Esperando telemetría del ESP32';
     }
     return this.emergencyBrake()
-      ? 'Frenado autónomo de emergencia activo'
+      ? "Avance ('F') bloqueado — permite B / L / R"
       : 'Tracción habilitada sin bloqueo';
   });
 

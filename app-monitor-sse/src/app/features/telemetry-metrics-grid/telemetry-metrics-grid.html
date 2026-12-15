@@ -6,7 +6,7 @@
       unit="cm"
       [severity]="distanceSeverity()"
       [progressPercent]="distanceProgress()"
-      subtitle="Sensor frontal ultrasónico"
+      subtitle="Freno ≤ 25 cm · Precaución ≤ 45 cm"
     />
 
     <app-metric-card
@@ -26,7 +26,7 @@
     />
 
     <app-metric-card
-      title="Pico Angular GY-50"
+      title="Pico Angular MPU6050"
       [value]="gyroPeakDisplay()"
       unit="°/s"
       [severity]="gyroSeverity()"
@@ -38,26 +38,34 @@
   <div class="subpanels">
     <article class="subpanel">
       <div class="subpanel__head">
-        <span class="subpanel__title">Horizonte de Inclinación</span>
+        <span class="subpanel__title">Inclinación MPU6050 (Respecto a Plano)</span>
         <span class="subpanel__mono">
-          {{ telemetry() ? telemetry()!.estimatedTiltDeg.toFixed(1) + '°' : '—' }}
+          {{ telemetry() ? absTiltDeg().toFixed(1) + '°' : '—' }}
         </span>
       </div>
       <div class="tilt-track" aria-hidden="true">
-        <div class="tilt-track__center"></div>
+        <div
+          class="tilt-track__marker tilt-track__marker--warning"
+          [style.left.%]="warningMarkerOffset()"
+        ></div>
+        <div
+          class="tilt-track__marker tilt-track__marker--alert"
+          [style.left.%]="alertMarkerOffset()"
+        ></div>
         <div class="tilt-track__needle" [style.left.%]="tiltNeedleOffset()"></div>
       </div>
       <div class="tilt-scale">
-        <span>-45°</span>
         <span>0°</span>
-        <span>+45°</span>
+        <span>Aviso {{ config().warningThresholdDeg }}°</span>
+        <span>Crítico {{ config().alertThresholdDeg }}°</span>
+        <span>{{ tiltMaxScale() }}°</span>
       </div>
     </article>
 
     <article class="subpanel">
       <div class="subpanel__head">
-        <span class="subpanel__title">Giroscopio GY-50 (3 Ejes)</span>
-        <span class="subpanel__mono">L3G4200D</span>
+        <span class="subpanel__title">Giroscopio MPU6050 (3 Ejes)</span>
+        <span class="subpanel__mono">MPU6050 · I2C 0x68</span>
       </div>
       <div class="axes">
         <div class="axis">

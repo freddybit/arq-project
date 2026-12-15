@@ -28,7 +28,7 @@
         @if (telemetry(); as t) {
           <span class="banner__metric">Distancia: {{ t.distanceCm.toFixed(1) }} cm</span>
           <span class="banner__metric">Inclinación: {{ t.estimatedTiltDeg.toFixed(1) }}°</span>
-          <span class="banner__metric">Pico GY-50: {{ peakGyroText() }}</span>
+          <span class="banner__metric">Pico MPU6050: {{ peakGyroText() }}</span>
         }
       </div>
     </div>

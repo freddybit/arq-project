@@ -11,7 +11,7 @@ Prototipo a escala de **Silla de Ruedas Eléctrica con Frenado Autónomo y Monit
 
 | Capa | Directorio | Stack Tecnológico | Puerto Local | Rol |
 |---|---|---|---|---|
-| **Firmware** | `firmware-esp32/` | C++ (Arduino / PlatformIO, FreeRTOS + NimBLE) | N/A (ESP32 30 pines) | Control de motores L298N, frenado autónomo HC-SR04, giroscopio GY-50, semáforo LED + buzzer y telemetría HTTP |
+| **Firmware (Unificado Arduino IDE)** | `firmware-esp32/silla-ruedas-completa/silla-ruedas-completa.ino` | C++ (Arduino IDE para ESP32, BLEDevice + Wire + WiFi/HTTP) | N/A (ESP32 30 pines) | Código unificado basado en las pruebas de Manuel Antias: motores L298N, frenado autónomo HC-SR04, inclinación/giroscopio **MPU6050 (I2C 0x68)**, semáforo LED + buzzer y telemetría HTTP en Core 0 |
 | **Backend API** | `backend-api/` | NestJS (TypeScript, patrón MSC, estado en RAM) | **`3000`** | Ingesta de telemetría, evaluación de umbrales en vivo, historial circular (50 alertas) y stream SSE |
 | **App 1 — Control BLE** | `app-control-ble/` | Angular 21 (Standalone, Signals, CSS puro) | **`4200`** | Conducción en tiempo real ("hombre muerto") por BLE y ajuste en vivo de umbrales (`PATCH /api/config`) |
 | **App 2 — Monitor SSE** | `app-monitor-sse/` | Angular 21 (Standalone, Signals, CSS puro) | **`4201`** | Dashboard de telemetría en tiempo real por SSE, semáforo visual y bitácora de hasta 50 incidentes |
@@ -84,8 +84,8 @@ npm start
 
 | Subsistema | Señal | GPIO | Dirección | Notas |
 |---|---|---|---|---|
-| **GY-50 (L3G4200D)** | `SDA` | `GPIO 21` | I2C I/O | Bus I2C por defecto (3.3V) |
-| **GY-50 (L3G4200D)** | `SCL` | `GPIO 22` | I2C Out | Bus I2C por defecto (3.3V) |
+| **MPU6050 (I2C 0x68)** | `SDA` | `GPIO 21` | I2C I/O | Bus I2C por defecto (3.3V) |
+| **MPU6050 (I2C 0x68)** | `SCL` | `GPIO 22` | I2C Out | Bus I2C por defecto (3.3V) |
 | **HC-SR04** | `TRIG` | `GPIO 32` | Output | Pulso trigger de 10 µs |
 | **HC-SR04** | `ECHO` | `GPIO 34` | **Input** | Solo entrada; conectar mediante divisor de tensión **1kΩ / 2kΩ** |
 | **L298N** | `ENA` (PWM Izq) | `GPIO 25` | Output (PWM) | Velocidad motor izquierdo (LEDC) |
@@ -110,7 +110,24 @@ HC-SR04 ECHO (5V) ──[ 1kΩ ]──┬──> ESP32 GPIO 34 (≈ 3.33V, INPUT
                             GND
 ```
 
-### Variables a Editar Antes de Flashear
+### Opción Recomendada — Sketch Unificado para Arduino IDE (`silla-ruedas-completa.ino`)
+Usa el archivo unificado basado en el código probado en hardware real de Manuel Antias (`tests/proyecto-antias-fernandez/`):
+
+- **Archivo:** `firmware-esp32/silla-ruedas-completa/silla-ruedas-completa.ino`
+- **Variables a editar antes de subir** (parte superior del `.ino`):
+  ```cpp
+  const bool  ENABLE_WIFI_TELEMETRY = true;
+  const char* WIFI_SSID             = "TU_WIFI_SSID";
+  const char* WIFI_PASSWORD         = "TU_WIFI_PASSWORD";
+  const char* BACKEND_TELEMETRY_URL = "http://192.168.1.100:3000/api/telemetry";
+  ```
+- **Ajuste obligatorio en Arduino IDE (BLE + Wi-Fi juntos):**
+  - **Tools → Partition Scheme → `Huge APP (3MB No OTA/1MB SPIFFS)`** (o `Minimal SPIFFS`).
+- **Comportamiento real del hardware:**
+  - **HC-SR04:** freno autónomo `≤ 25 cm` (libera en `≥ 30 cm`, bloquea `'F'` permitiendo `'B'`, `'L'` y `'R'`), precaución amarilla `≤ 45 cm`.
+  - **MPU6050:** calibra posición plana al iniciar (`0.0°`), precaución amarilla `≥ 15°`, alerta roja + buzzer `≥ 30°`, y envía velocidad angular `gyroX/Y/Z` al backend.
+
+### Opción Alternativa — PlatformIO (`firmware-esp32/`)
 Edita las líneas 48–50 de `firmware-esp32/include/config.h`:
 
 ```cpp

@@ -52,21 +52,24 @@ void motorsEmergencyStop() {
 }
 
 void motorsApplyCommand(char cmd) {
+  // Mapeo calibrado al cableado fisico real del puente H L298N en el chasis:
+  //   - IN1/IN2 (ENA) mueve la rueda derecha (true, false = adelante)
+  //   - IN3/IN4 (ENB) mueve la rueda izquierda invertida (false, true = adelante)
   switch (cmd) {
     case 'F':
       setLeftMotor(true, false, Config::MOTOR_SPEED_FORWARD);
-      setRightMotor(true, false, Config::MOTOR_SPEED_FORWARD);
+      setRightMotor(false, true, Config::MOTOR_SPEED_FORWARD);
       break;
     case 'B':
       setLeftMotor(false, true, Config::MOTOR_SPEED_REVERSE);
-      setRightMotor(false, true, Config::MOTOR_SPEED_REVERSE);
+      setRightMotor(true, false, Config::MOTOR_SPEED_REVERSE);
       break;
     case 'L':
-      setLeftMotor(false, true, Config::MOTOR_SPEED_TURN);
+      setLeftMotor(true, false, Config::MOTOR_SPEED_TURN);
       setRightMotor(true, false, Config::MOTOR_SPEED_TURN);
       break;
     case 'R':
-      setLeftMotor(true, false, Config::MOTOR_SPEED_TURN);
+      setLeftMotor(false, true, Config::MOTOR_SPEED_TURN);
       setRightMotor(false, true, Config::MOTOR_SPEED_TURN);
       break;
     case 'S':
